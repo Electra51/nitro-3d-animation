@@ -29,7 +29,7 @@ body {
 /* ---------- Giant background---------- */
 .hero-word {
   font-family: var(--font-sakana), sans-serif;
-  font-size: clamp(6.5rem, 29.6vw, 35.525rem);
+  font-size: clamp(6rem, 27vw, 35.525rem);
   letter-spacing: -0.03em;
   background-image: radial-gradient(
     ellipse 50% 55% at 50% 55%,
@@ -42,19 +42,4 @@ body {
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-}
-
-/* ---------- Can ---------- */
-
-.nitro-can-stage {
-  aspect-ratio: 896 / 339.862;
-}
-
-.nitro-can-image {
-  position: absolute;
-  top: 0;
-  left: -5.615%;
-  width: 120.16%;
-  max-width: none;
-  height: auto;
 }

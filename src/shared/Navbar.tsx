@@ -57,7 +57,7 @@ const Navbar = () => {
     <header className="absolute inset-x-0 top-0 z-40 pt-8">
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex h-11 w-full max-w-[1745px] items-center justify-between border border-red-500 px-6 sm:px-10 lg:px-7 xl:px-7"
+        className="mx-auto flex h-11 w-full max-w-[1745px] items-center justify-between px-6 sm:px-10 lg:px-18"
       >
         <a
           href="#home"
