@@ -1,9 +1,60 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand: #e0e600;
+  --color-white: #ffffff;
+  --color-white-58: #ffffff94;
+}
+
 body {
   font-family: var(--font-outfit), sans-serif;
+  background-color: #000;
 }
 
 .sakana-text {
   font-family: var(--font-sakana), sans-serif;
+}
+
+/* ---------- Hero background ---------- */
+.hero-bg {
+  background-image: radial-gradient(
+    ellipse 110% 90% at 50% 46%,
+    #232323 0%,
+    #151515 45%,
+    #0a0a0a 72%,
+    #000000 100%
+  );
+}
+
+/* ---------- Giant background---------- */
+.hero-word {
+  font-family: var(--font-sakana), sans-serif;
+  font-size: clamp(6.5rem, 29.6vw, 35.525rem);
+  letter-spacing: -0.03em;
+  background-image: radial-gradient(
+    ellipse 50% 55% at 50% 55%,
+    #7d8000 0%,
+    #9a9e00 40%,
+    #c5ca00 75%,
+    #e0e600 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Can ---------- */
+
+.nitro-can-stage {
+  aspect-ratio: 896 / 339.862;
+}
+
+.nitro-can-image {
+  position: absolute;
+  top: 0;
+  left: -5.615%;
+  width: 120.16%;
+  max-width: none;
+  height: auto;
 }
