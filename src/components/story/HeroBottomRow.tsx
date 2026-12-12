@@ -15,7 +15,7 @@ export function HeroBottomRow({
   return (
     <>
       <p
-        className="subtext w-[calc(var(--sw,464)*var(--u))] text-[max(12px,calc(16*var(--u)))] leading-[1.5] uppercase in-[.L-tablet]:text-center in-[.L-mobile]:text-center in-[.L-mobile]:text-[13px] [@media(orientation:landscape)_and_(max-height:520px)]:hidden"
+        className="subtext w-[calc(var(--sw,464)*var(--u))] text-[max(12px,calc(16*var(--u)))] leading-normal uppercase in-[.L-tablet]:text-center in-[.L-mobile]:text-center in-[.L-mobile]:text-[13px] [@media(orientation:landscape)_and_(max-height:520px)]:text-[calc(16*var(--u))] [@media(orientation:landscape)_and_(max-height:520px)_and_(pointer:coarse)]:hidden"
         data-k="subtext"
         style={stageStyle(positions.subtext, unit)}
       >

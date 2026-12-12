@@ -34,6 +34,7 @@ interface Args {
   reduced: boolean;
   onFrame: (frame: StoryFrame) => void;
   onT: (t: number) => void;
+  initialProgressRef?: { current: number | null };
 }
 
 const anchorProps = (anchor: RenderAnchor) =>
@@ -50,6 +51,7 @@ export function useScrollStory({
   reduced,
   onFrame,
   onT,
+  initialProgressRef,
 }: Args) {
   useLayoutEffect(() => {
     const stage = stageRef.current;
@@ -80,7 +82,6 @@ export function useScrollStory({
       opacity: position.opacity ?? 1,
     });
 
-    // Initial keyframe (t = 0) for every track.
     for (const key of Object.keys(states) as TrackKey[]) {
       const [state0] = states[key];
 
@@ -214,7 +215,6 @@ export function useScrollStory({
       addTween(element, baseProps(state1), baseProps(state2), key, 1);
     }
 
-    // Extend the timeline through the final hold (92 -> 100).
     timeline.to(
       { hold: 0 },
       { hold: 1, duration: TOTAL_UNITS - 92, ease: "none" },
@@ -243,12 +243,27 @@ export function useScrollStory({
       invalidateOnRefresh: true,
     });
 
-    ScrollTrigger.refresh();
-    update();
+    const resync = () => {
+      ScrollTrigger.refresh();
+      update();
+    };
+
+    resync();
+
+    const raf = requestAnimationFrame(resync);
+    window.addEventListener("load", resync);
+    window.addEventListener("pageshow", resync);
+
+    if (initialProgressRef && initialProgressRef.current === null) {
+      initialProgressRef.current = tAtTimelineTime(timeline.time());
+    }
 
     return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("load", resync);
+      window.removeEventListener("pageshow", resync);
       trigger.kill();
       timeline.kill();
     };
-  }, [stageRef, storyRef, resolved, reduced, onFrame, onT]);
+  }, [stageRef, storyRef, resolved, reduced, onFrame, onT, initialProgressRef]);
 }

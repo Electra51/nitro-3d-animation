@@ -104,6 +104,8 @@ export function HomePage() {
     tRef.current = t;
   }, []);
 
+  const initialStoryProgress = useRef<number | null>(null);
+
   useScrollStory({
     stageRef,
     storyRef,
@@ -111,8 +113,13 @@ export function HomePage() {
     reduced,
     onFrame,
     onT,
+    initialProgressRef: initialStoryProgress,
   });
-  useIntroAnimation({ stageRef, reduced });
+  useIntroAnimation({
+    stageRef,
+    reduced,
+    initialProgressRef: initialStoryProgress,
+  });
   useHeroMotion({ stageRef, reduced, unit: resolved.unit, tRef });
 
   const scrollToFrame = useCallback(
@@ -250,7 +257,7 @@ export function HomePage() {
       data-measured={measured ? "true" : "false"}
       data-frame={frame}
     >
-      {/* accessibility- Allows keyboard users to skip navigation and jump directly to the flavours section. */}
+      {/*for accessibility */}
       <a
         className="skip-link"
         href="#shop"

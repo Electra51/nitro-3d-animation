@@ -8,9 +8,14 @@ import { useLayoutEffect } from "react";
 interface Args {
   stageRef: RefObject<HTMLDivElement | null>;
   reduced: boolean;
+  initialProgressRef?: { current: number | null };
 }
 
-export function useIntroAnimation({ stageRef, reduced }: Args) {
+export function useIntroAnimation({
+  stageRef,
+  reduced,
+  initialProgressRef,
+}: Args) {
   useLayoutEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -29,7 +34,11 @@ export function useIntroAnimation({ stageRef, reduced }: Args) {
 
     if (targets.length === 0) return;
 
-    if (reduced) {
+    const initialProgress = initialProgressRef?.current ?? null;
+    const restoredScroll =
+      window.scrollY > 1 || (initialProgress !== null && initialProgress > 0.02);
+
+    if (reduced || restoredScroll) {
       gsap.set(targets, {
         opacity: 1,
         y: 0,
@@ -122,5 +131,5 @@ export function useIntroAnimation({ stageRef, reduced }: Args) {
       window.clearTimeout(timeout);
       timeline.kill();
     };
-  }, [stageRef, reduced]);
+  }, [stageRef, reduced, initialProgressRef]);
 }

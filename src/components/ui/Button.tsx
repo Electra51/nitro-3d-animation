@@ -8,7 +8,7 @@ type ButtonVariant = "accent" | "light" | "outline";
 
 const BASE = [
   "inline-flex cursor-pointer items-center justify-center whitespace-nowrap",
-  "[font-family:var(--body)] text-[max(13px,calc(16*var(--u)))] font-medium leading-[1.5]",
+  "[font-family:var(--body)] text-[max(16px,calc(13*var(--u)))] font-medium leading-[1.5]",
   "[transition:background-color_0.25s,color_0.25s,border-color_0.25s,transform_0.25s_cubic-bezier(0.22,0.8,0.24,1),box-shadow_0.25s]",
   "hover:[transform:translateY(-2px)] motion-reduce:[transition:none]",
 ].join(" ");

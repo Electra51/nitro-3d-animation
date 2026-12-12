@@ -44,8 +44,15 @@ export function getTrackStates(resolved: ResolvedLayout): TrackStates {
   };
   states.wordmark = [wordmark0, wordmark1, { ...wordmark1 }];
 
+  // Desktop: image and tagline span the same centered width as the navbar.
+  const aboutXAxis: "c" | "l" = resolved.key === "desktop" ? "c" : "l";
   states.aboutLeftImage = ([0, 1, 2] as const).map((frame) => ({
-    ...place(spec.aboutLeftImage[0], spec.aboutLeftImage[1 + frame], "tl", "l"),
+    ...place(
+      spec.aboutLeftImage[0],
+      spec.aboutLeftImage[1 + frame],
+      "tl",
+      aboutXAxis,
+    ),
     opacity: 1,
   })) as TrackStates["aboutLeftImage"];
 
@@ -71,17 +78,15 @@ export function getTrackStates(resolved: ResolvedLayout): TrackStates {
   ];
 
   states.tagline = ([0, 1, 2] as const).map((frame) => ({
-    ...place(
-      spec.tagline[frame][0],
-      spec.tagline[frame][1],
-      "tl",
-      resolved.key === "desktop" ? "r" : "c",
-    ),
+    ...place(spec.tagline[frame][0], spec.tagline[frame][1], "tl", "c"),
     opacity: 1,
   })) as TrackStates["tagline"];
 
   const bottomAnchor = spec.bottomAnchor === "tl" ? "tl" : "c";
   const bottomAxis = spec.bottomAnchor === "tl" ? "l" : "c";
+
+  const bottomXAxis: "c" | "l" | "r" =
+    resolved.key === "desktop" ? "c" : bottomAxis;
   const bottomY = (frame: StoryFrame, y: number) =>
     frame === 0 ? y : y - lift;
   const bottomOpacity = (frame: StoryFrame) => (frame === 0 ? 1 : 0);
@@ -91,7 +96,7 @@ export function getTrackStates(resolved: ResolvedLayout): TrackStates {
       spec.subtext[0],
       bottomY(frame, spec.subtext[1]),
       bottomAnchor,
-      bottomAxis,
+      bottomXAxis,
     ),
     opacity: bottomOpacity(frame),
   })) as TrackStates["subtext"];
@@ -106,7 +111,7 @@ export function getTrackStates(resolved: ResolvedLayout): TrackStates {
       spec.bottomAnchor === "tl" ? spec.socials[0] + 264 : spec.socials[0],
       bottomY(frame, spec.socials[1]),
       spec.bottomAnchor === "tl" ? "tr" : "c",
-      spec.bottomAnchor === "tl" ? "r" : "c",
+      bottomXAxis,
     ),
     opacity: bottomOpacity(frame),
   })) as TrackStates["socials"];
@@ -128,14 +133,24 @@ export function getTrackStates(resolved: ResolvedLayout): TrackStates {
     states[`can-${key}`] = [canHidden, { ...canHidden }, canVisible];
 
     const shadowY = bottom - 2 * (s / 0.7716);
-    const shadowWidth = BASE_CAN_WIDTH * s * 1.096;
+    const smShadow = key === "eng" || key === "blue";
+
+    const shadowWidth =
+      BASE_CAN_WIDTH *
+      s *
+      (resolved.key === "desktop" && smShadow ? 1.008 : 1.096);
+    const shadowX =
+      cx +
+      (resolved.key === "desktop"
+        ? { eng: 5.45, red: 4.4, sky: 3.5, blue: -0.37 }[key]
+        : 0);
     const shadowHidden: PositionedElement = {
-      ...place(cx, shadowY + off, "c", "c"),
+      ...place(shadowX, shadowY + off, "c", "c"),
       width: shadowWidth,
       opacity: 0,
     };
     const shadowVisible: PositionedElement = {
-      ...place(cx, shadowY, "c", "c"),
+      ...place(shadowX, shadowY, "c", "c"),
       width: shadowWidth,
       opacity: 1,
     };

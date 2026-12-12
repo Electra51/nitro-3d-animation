@@ -15,7 +15,7 @@ const COMPACT =
   "[.L-tablet_&]:[--u:1px] [.L-mobile_&]:[--u:1px] [.L-tablet_&]:px-5 [.L-mobile_&]:px-5 [.L-tablet_&]:py-3.5 [.L-mobile_&]:py-3.5";
 
 const LINK_BASE = [
-  "relative py-0.5 text-[max(14px,calc(16*var(--u)))]",
+  "relative py-0.5 text-[max(16px,calc(16*var(--u)))]",
   "after:absolute after:-bottom-0.5 after:left-0 after:right-0 after:h-0.5",
   "after:origin-left after:bg-accent after:content-['']",
   `after:transition-transform after:duration-300 ${EASE_NITRO}`,
@@ -44,12 +44,12 @@ export function Navbar({
         COMPACT,
         scrolled
           ? "bg-black/55 py-[max(12px,calc(18*var(--u)))] backdrop-blur-[14px]"
-          : "py-[max(14px,calc(32*var(--u)))]",
+          : "py-[max(32px,calc(14*var(--u)))]",
       ].join(" ")}
       id="nav"
     >
       <a
-        className="nav__logo [font-family:var(--display)] text-[max(20px,calc(23.25*var(--u)))] leading-none font-extrabold tracking-[-0.03em] text-accent! uppercase"
+        className="nav__logo [font-family:var(--display)] text-[max(23.25px,calc(20*var(--u)))] leading-none font-extrabold tracking-[-0.03em] text-accent! uppercase"
         href="#home"
         aria-label="Nitro home"
         onClick={(event) => {

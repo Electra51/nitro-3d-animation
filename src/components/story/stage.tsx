@@ -65,7 +65,7 @@ export const Stage = memo(function Stage({
   return (
     <div className="stage" id="stage" ref={stageRef}>
       <h1
-        className="wordmark [font-family:var(--display)] bg-[radial-gradient(ellipse_52%_58%_at_54%_76%,#7d8000_0%,#aeb300_50%,#e0e600_100%)] bg-clip-text text-[calc(var(--wm,520)*var(--u))] leading-none font-extrabold tracking-[-0.022em] whitespace-nowrap pr-[0.06em] text-accent uppercase [-webkit-text-fill-color:transparent]"
+        className="wordmark [font-family:var(--display)] bg-[radial-gradient(ellipse_52%_58%_at_54%_76%,#7d8000_0%,#aeb300_50%,#e0e600_100%)] bg-clip-text text-[min(calc(var(--wm,568.386)*var(--u)),30.3vw)] leading-none font-extrabold tracking-[-0.022em] whitespace-nowrap pr-[0.06em] text-accent uppercase [-webkit-text-fill-color:transparent]"
         data-k="wordmark"
         style={stageStyle(positions.wordmark, unit)}
       >
@@ -75,9 +75,7 @@ export const Stage = memo(function Stage({
       </h1>
 
       <AboutLeftCard style={stageStyle(positions.aboutLeftImage, unit)} />
-
       <Shadows positions={positions} unit={unit} />
-
       {FLAVOURS.map((key) => {
         const can = CAN_IMAGES[key];
         const product = PRODUCTS[key];
@@ -97,7 +95,6 @@ export const Stage = memo(function Stage({
           />
         );
       })}
-
       <HeroCan
         scrollStyle={stageScrollStyle(hero, unit)}
         frameStyle={stageFrameStyle(hero)}
@@ -105,9 +102,7 @@ export const Stage = memo(function Stage({
         active={selectedFlavour === "green"}
         onSelect={onSelectFlavour}
       />
-
       <Tagline style={stageStyle(positions.tagline, unit)} />
-
       {PRODUCTS_ORDER.map((key) => {
         const displayProduct =
           key === "green" && isMobile ? (selectedFlavour ?? "green") : key;
@@ -129,7 +124,6 @@ export const Stage = memo(function Stage({
           />
         );
       })}
-
       <p
         className="hint"
         data-k="hint"
@@ -137,7 +131,6 @@ export const Stage = memo(function Stage({
       >
         Tap a can to see each flavour
       </p>
-
       <HeroBottomRow
         positions={positions}
         unit={unit}
