@@ -1,10 +1,11 @@
-import Image from "next/image";
+import { HomePage } from "@/components/Home";
+import { preload } from "react-dom";
 
 export default function Home() {
-  return (
-   
-<div>Hello</div>
+  preload("/assets/img/can-hero.webp", {
+    as: "image",
+    fetchPriority: "high",
+  });
 
-
-  );
+  return <HomePage />;
 }

@@ -1,9 +1,71 @@
 @import "tailwindcss";
 
-body {
-  font-family: var(--font-outfit), sans-serif;
+@theme {
+  --color-accent: #e0e600;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-muted: #ffffff94;
+  --ease-nitro: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
-.sakana-text {
-  font-family: var(--font-sakana), sans-serif;
+:root {
+  --u: 1px;
+  --accent: #e0e600;
+  --white: #ffffff;
+  --muted: rgba(255, 255, 255, 0.58);
+  --bg: #000000;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --display: var(--font-nitro-display);
+  --body: var(--font-outfit);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .L-desktop {
+    --wm: 568.386;
+    --tg: 185;
+    --tl: 0.93em;
+    --aw: 884;
+    --sw: 464;
+    --is: 1;
+  }
+
+  .L-tablet {
+    --wm: 246;
+    --tg: 118;
+    --tl: 0.815em;
+    --aw: 540;
+    --sw: 620;
+    --is: 0.9;
+  }
+
+  .L-mobile {
+    --wm: 116;
+    --tg: 64;
+    --tl: 0.815em;
+    --aw: 360;
+    --sw: 340;
+    --is: 1;
+  }
 }
