@@ -20,6 +20,7 @@ const LINK_BASE = [
   "after:origin-left after:bg-accent after:content-['']",
   `after:transition-transform after:duration-300 ${EASE_NITRO}`,
   "hover:after:[transform:scaleX(1)]",
+  "focus-visible:after:[transform:scaleX(1)]",
 ].join(" ");
 
 export function Navbar({

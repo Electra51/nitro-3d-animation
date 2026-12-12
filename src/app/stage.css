@@ -226,14 +226,6 @@ body.menu-open {
   color: var(--white);
 }
 
-.L-desktop #nav nav a[aria-current="page"]::after {
-  transform: scaleX(0);
-}
-
-.L-desktop #nav nav a[aria-current="page"]:hover::after {
-  transform: scaleX(1);
-}
-
 .L-desktop .info {
   padding-bottom: calc(3 * var(--u));
 }
