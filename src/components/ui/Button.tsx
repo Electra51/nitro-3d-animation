@@ -1,56 +1,73 @@
-import Link from "next/link";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  ReactNode,
+} from "react";
 
-type ButtonProps = {
-  children: ReactNode;
-  variant?: "primary" | "secondary" | "accent";
-  size?: "sm" | "md" | "lg";
-  href?: string;
+type ButtonVariant = "accent" | "light" | "outline";
+
+const BASE = [
+  "inline-flex cursor-pointer items-center justify-center whitespace-nowrap",
+  "[font-family:var(--body)] text-[max(13px,calc(16*var(--u)))] font-medium leading-[1.5]",
+  "[transition:background-color_0.25s,color_0.25s,border-color_0.25s,transform_0.25s_cubic-bezier(0.22,0.8,0.24,1),box-shadow_0.25s]",
+  "hover:[transform:translateY(-2px)] motion-reduce:[transition:none]",
+].join(" ");
+
+const PADDING =
+  "px-[max(22px,calc(45*var(--u)))] py-[max(8px,calc(10*var(--u)))]";
+
+const VARIANTS: Record<ButtonVariant, string> = {
+  accent: `bg-accent text-black! ${PADDING} hover:shadow-[0_8px_28px_rgba(224,230,0,0.35)]`,
+  light: `bg-white text-black! ${PADDING} hover:bg-accent`,
+  outline:
+    "border border-white px-[max(22px,calc(45*var(--u)))] " +
+    "py-[calc(max(8px,calc(10*var(--u)))-1px)] text-white! " +
+    "hover:border-accent hover:text-accent!",
+};
+
+function buttonClasses(variant: ButtonVariant, className?: string) {
+  return [BASE, VARIANTS[variant], className].filter(Boolean).join(" ");
+}
+
+type SharedProps = {
+  variant?: ButtonVariant;
   className?: string;
-} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className">;
-
-const variants = {
-  primary: "bg-white text-black border border-white",
-  secondary: "bg-transparent text-white border border-[var(--color-white-58)]",
-  accent: "bg-brand text-black border border-brand",
+  children?: ReactNode;
 };
 
-const sizes = {
-  sm: "px-4 py-2 text-xs",
-  md: "px-6 py-3 text-sm",
-  lg: "px-8 py-4 text-base",
-};
+type ButtonLinkProps = SharedProps &
+  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof SharedProps> & {
+    href: string;
+  };
 
-export default function Button({
-  children,
-  variant = "primary",
-  size = "md",
-  href,
-  className = "",
-  ...props
-}: ButtonProps) {
-  const styles = `
-    inline-flex items-center justify-center
-    min-w-[153px] min-h-[44px] font-medium
-    transition-colors duration-200
-    hover:opacity-80
-    focus-visible:outline-2 focus-visible:outline-offset-4
-    disabled:opacity-50 disabled:pointer-events-none
-    ${variants[variant]}
-    ${sizes[size]}
-    ${className}
-  `;
+type ButtonNativeProps = SharedProps &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof SharedProps> & {
+    href?: undefined;
+  };
 
-  if (href) {
+export type ButtonProps = ButtonLinkProps | ButtonNativeProps;
+
+export function Button(props: ButtonProps) {
+  if (props.href !== undefined) {
+    const { href, variant = "accent", className, children, ...rest } = props;
+
     return (
-      <Link href={href} className={styles}>
+      <a href={href} className={buttonClasses(variant, className)} {...rest}>
         {children}
-      </Link>
+      </a>
     );
   }
 
+  const {
+    variant = "accent",
+    className,
+    children,
+    type = "button",
+    ...rest
+  } = props;
+
   return (
-    <button {...props} className={styles}>
+    <button type={type} className={buttonClasses(variant, className)} {...rest}>
       {children}
     </button>
   );

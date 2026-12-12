@@ -1,45 +1,68 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #e0e600;
-  --color-white: #ffffff;
-  --color-white-58: #ffffff94;
+  --color-accent: #e0e600;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-muted: #ffffff94;
+  --ease-nitro: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
-body {
-  font-family: var(--font-outfit), sans-serif;
-  background-color: #000;
+:root {
+  --u: 1px;
+  --accent: #e0e600;
+  --white: #ffffff;
+  --muted: rgba(255, 255, 255, 0.58);
+  --bg: #000000;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --display: var(--font-nitro-display);
+  --body: var(--font-outfit);
 }
 
-.sakana-text {
-  font-family: var(--font-sakana), sans-serif;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 }
 
-/* ---------- Hero background ---------- */
-.hero-bg {
-  background-image: radial-gradient(
-    ellipse 110% 90% at 50% 46%,
-    #232323 0%,
-    #151515 45%,
-    #0a0a0a 72%,
-    #000000 100%
-  );
-}
+@layer components {
+  .L-desktop {
+    --wm: 625;
+    --tg: 192;
+    --aw: 884;
+    --sw: 464;
+    --is: 1;
+  }
 
-/* ---------- Giant background---------- */
-.hero-word {
-  font-family: var(--font-sakana), sans-serif;
-  font-size: clamp(6rem, 27vw, 35.525rem);
-  letter-spacing: -0.03em;
-  background-image: radial-gradient(
-    ellipse 50% 55% at 50% 55%,
-    #7d8000 0%,
-    #9a9e00 40%,
-    #c5ca00 75%,
-    #e0e600 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  .L-tablet {
+    --wm: 246;
+    --tg: 118;
+    --aw: 540;
+    --sw: 620;
+    --is: 0.9;
+  }
+
+  .L-mobile {
+    --wm: 116;
+    --tg: 64;
+    --aw: 360;
+    --sw: 340;
+    --is: 1;
+  }
 }

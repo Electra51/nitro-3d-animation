@@ -1,0 +1,206 @@
+img {
+  display: block;
+  max-width: none;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--accent);
+  color: #000;
+  padding: 8px 14px;
+  font-weight: 500;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+/* ---------- Scroll stage ---------- */
+.nitro-app {
+  min-height: 100vh;
+}
+.story {
+  position: relative;
+  height: 420vh;
+}
+.anchor {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+#home {
+  top: 0;
+}
+#about {
+  top: 39%;
+}
+#shop {
+  top: 74%;
+}
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 54.5% 54.5% at 50% 46.4%,
+    #272727 0%,
+    #141414 50%,
+    #0a0a0a 75%,
+    #000 100%
+  );
+}
+.stage {
+  position: absolute;
+  inset: 0;
+}
+.stage > [data-k] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+}
+
+/* Cans: every can shares the 256.62 × 676.55 base box and is scaled inline */
+.can {
+  width: calc(256.62 * var(--u));
+  height: calc(676.55 * var(--u));
+  -webkit-tap-highlight-color: transparent;
+}
+.can__motion,
+.can__frame,
+.can__intro {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.can__motion,
+.can__frame {
+  transform-origin: 50% 50%;
+}
+.can__lift,
+.can__label-wrap {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition:
+    transform 0.5s var(--ease),
+    filter 0.5s;
+}
+.can img {
+  width: 100%;
+  height: 100%;
+}
+.can__label {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(
+    calc(8 * var(--u)) 0 calc(26 * var(--u)) rgba(130, 130, 130, 0.22)
+  );
+}
+/* the horizontal render, turned back so it sits in the upright box */
+.can .can__label--h {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: calc(676.55 * var(--u));
+  height: calc(256.62 * var(--u));
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.can--product:hover .can__lift,
+.can--product.is-active .can__lift {
+  transform: translateY(-4%);
+}
+.can--product.is-active .can__lift {
+  filter: drop-shadow(
+    0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(224, 230, 0, 0.28)
+  );
+}
+.is-shop .can--hero:hover .can__lift {
+  transform: translateY(-3%);
+}
+.can:focus-visible {
+  outline: none;
+}
+.can:focus-visible .can__lift {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.shadow,
+.glow {
+  height: auto;
+}
+
+/* Product info */
+.info {
+  width: calc(168 * var(--u) * var(--is, 1));
+  text-align: center;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: calc(3 * var(--u));
+  transition: color 0.3s;
+}
+.info h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: max(11px, calc(24 * var(--u) * var(--is, 1)));
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.info p {
+  color: var(--muted);
+  font-size: max(10px, calc(17 * var(--u) * var(--is, 1)));
+}
+.info strong {
+  font-weight: 800;
+  font-size: max(11px, calc(24 * var(--u) * var(--is, 1)));
+}
+.info.is-active h3 {
+  color: var(--accent);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  display: none;
+}
+
+/* Social links are authored with Tailwind utilities in components/ui/SocialLinks.tsx. */
+
+/* Only the visible frame's bottom row takes pointer input. */
+.nitro-app:not([data-frame="0"]) .subtext,
+.nitro-app:not([data-frame="0"]) .ctas,
+.nitro-app:not([data-frame="0"]) .socials {
+  pointer-events: none;
+}
+
+/* ---------- Layout variants ---------- */
+.L-mobile .info:not(.info--featured) {
+  display: none;
+}
+.L-mobile .hint {
+  display: block;
+}
+.L-mobile .info--featured {
+  width: 240px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .can__lift,
+  .can__label-wrap {
+    transition: none;
+  }
+}

@@ -1,34 +1,40 @@
-import Navbar from "@/shared/Navbar";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
-import localFont from "next/font/local";
+import { displayFont } from "./fonts";
 import "./globals.css";
+import "./stage.css";
 
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
 });
 
-const sakana = localFont({
-  src: "../../public/fonts/Sakana.ttf",
-  variable: "--font-sakana",
-});
+const title = "Nitro Energy Drink";
+const description =
+  "Nitro energy drink: zero sugar, full flavour. Five high-intensity flavours since 2002.";
 
 export const metadata: Metadata = {
-  title: "Nitro — Energy Drink",
-  description: "Zero sugar, full flavour. Nitro energy drink since 2002.",
+  title,
+  description,
+  applicationName: title,
+  openGraph: {
+    title,
+    description,
+    siteName: title,
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#000000",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${outfit.variable} ${sakana.variable}  h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <Navbar />
-        {children}
-      </body>
+    <html lang="en" className={`${displayFont.variable} ${outfit.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
